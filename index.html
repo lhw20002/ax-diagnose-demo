@@ -62,8 +62,8 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
   .pad{padding:20px}
   .lab{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-  .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px;margin:12px 0 18px}
-  .seg button{flex:1;font-size:12px;font-weight:700;color:var(--ink2);background:transparent;border:0;border-radius:8px;padding:9px 3px;cursor:pointer;transition:.14s}
+  .seg{display:flex;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px;margin:12px 0 18px}
+  .seg button{flex:1 1 30%;min-width:78px;font-size:12px;font-weight:700;color:var(--ink2);background:transparent;border:0;border-radius:8px;padding:9px 3px;cursor:pointer;transition:.14s}
   .seg button.on{background:var(--ac);color:#fff;box-shadow:0 2px 8px rgba(79,70,229,.35)}
   .prod{font-size:12.5px;color:var(--mut);margin-bottom:18px;padding:10px 12px;background:var(--card2);border-radius:9px;border:1px solid var(--line2);line-height:1.5}
   .prod b{color:var(--ink2);font-weight:700}
@@ -199,9 +199,11 @@
 <script>
 // ---------- 가상 데이터 ----------
 const TASKS={
-  inv:{short:"인보이스 입력",name:"세금계산서·인보이스 입력",desc:"공급사 세금계산서를 회계시스템에 수기 입력",freq:480,rule:85,struct:80,exc:10,mins:4,nlp:false,integ:true,judge:false},
-  cs :{short:"고객문의 응대",name:"고객 문의 1차 분류·답변",desc:"문의 메일을 읽고 유형 분류 후 1차 답변 작성",freq:300,rule:45,struct:30,exc:35,mins:6,nlp:true,integ:false,judge:true},
-  rep:{short:"월말 정산",name:"월말 정산 리포트 작성",desc:"여러 시스템 데이터를 모아 정산표·리포트 작성",freq:40,rule:70,struct:65,exc:20,mins:45,nlp:false,integ:true,judge:true},
+  inv:{short:"인보이스",name:"세금계산서·인보이스 입력",desc:"공급사 세금계산서를 회계시스템에 수기 입력",freq:480,rule:85,struct:80,exc:10,mins:4,nlp:false,integ:true,judge:false},
+  cs :{short:"고객문의",name:"고객 문의 1차 분류·답변",desc:"문의 메일을 읽고 유형 분류 후 1차 답변 작성",freq:300,rule:45,struct:30,exc:35,mins:6,nlp:true,integ:false,judge:true},
+  rep:{short:"월말정산",name:"월말 정산 리포트 작성",desc:"여러 시스템 데이터를 모아 정산표·리포트 작성",freq:40,rule:70,struct:65,exc:20,mins:45,nlp:false,integ:true,judge:true},
+  doc:{short:"계약검토",name:"계약서 핵심조항 검토",desc:"계약서를 읽고 리스크 조항을 찾아 요약·코멘트",freq:60,rule:40,struct:35,exc:40,mins:30,nlp:true,integ:false,judge:true},
+  pay:{short:"급여명세",name:"급여명세서 생성·발송",desc:"근태·급여 데이터로 명세서를 생성해 직원에게 발송",freq:120,rule:90,struct:85,exc:8,mins:10,nlp:false,integ:true,judge:false},
 };
 const PRACTICES=[
   {id:"p1",title:"RPA 적용 가이드 [가상]",text:"정형·규칙적 반복 입력 업무는 RPA로 화면 조작을 자동화하면 효과가 크다.",tags:"RPA 정형 규칙 반복 입력"},

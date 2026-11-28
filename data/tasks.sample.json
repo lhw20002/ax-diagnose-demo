@@ -19,5 +19,19 @@
     "desc": "여러 시스템 데이터를 모아 정산표·리포트 작성",
     "freq": 40, "rule": 70, "struct": 65, "exc": 20, "mins": 45,
     "nlp": false, "integ": true, "judge": true
+  },
+  {
+    "id": "doc",
+    "name": "계약서 핵심조항 검토",
+    "desc": "계약서를 읽고 리스크 조항을 찾아 요약·코멘트",
+    "freq": 60, "rule": 40, "struct": 35, "exc": 40, "mins": 30,
+    "nlp": true, "integ": false, "judge": true
+  },
+  {
+    "id": "pay",
+    "name": "급여명세서 생성·발송",
+    "desc": "근태·급여 데이터로 명세서를 생성해 직원에게 발송",
+    "freq": 120, "rule": 90, "struct": 85, "exc": 8, "mins": 10,
+    "nlp": false, "integ": true, "judge": false
   }
 ]
