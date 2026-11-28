@@ -151,6 +151,8 @@
   .method li{font-size:13px;color:var(--ink2);line-height:1.65;margin:2px 0}
   .method b{color:var(--ink);font-weight:700}
   .method code{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--ac);font-weight:700}
+  .summary{font-size:13.5px;color:var(--ink2);line-height:1.6;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:0 0 4px}
+  .summary b{color:var(--ink);font-weight:700}
   footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.8}
   footer a{color:var(--ac);text-decoration:none;font-weight:600}
 </style>
@@ -327,6 +329,8 @@ function render(t){
       <div class="grade" style="background:${g.bg};color:${g.c}"><span class="g"></span>자동화 적합도 · ${g.t}</div>
     </div>
   </div>`;
+
+  h+=`<div class="summary">이 업무는 <b>${g.t}</b>(${total}점)입니다. 추천 자동화 방식은 <b>${paths[0].name}</b>(적합 ${paths[0].fit}), 자동화 시 <b>월 약 ${savedH.toLocaleString()}시간</b> 절감이 기대됩니다.</div>`;
 
   h+=`<div class="sec"><h3><span class="ic">📊</span>적합도 구성 점수</h3>`;
   for(const k in dim){h+=`<div class="bar" title="${DIM[k]}: ${RECO[k]}">
