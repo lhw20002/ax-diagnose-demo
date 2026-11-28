@@ -153,6 +153,26 @@
   .method code{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--ac);font-weight:700}
   .summary{font-size:13.5px;color:var(--ink2);line-height:1.6;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:0 0 4px}
   .summary b{color:var(--ink);font-weight:700}
+  .refs{margin-top:18px}
+  .refs h2{font-size:17px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .refs .rsub{font-size:12.5px;color:var(--ink2);line-height:1.6;max-width:72ch;margin:9px 0 16px}
+  .refs .rsub b{color:var(--ink);font-weight:700}
+  .refgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (max-width:720px){.refgrid{grid-template-columns:1fr}}
+  .ref{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow-sm);transition:.14s}
+  a.ref:hover{border-color:var(--ac);transform:translateY(-1px)}
+  .ref .rbadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:3px 9px;text-transform:uppercase}
+  .ref .rbadge.ac{background:var(--goodbg);color:var(--good)}
+  .ref .rbadge.self{background:var(--warnbg);color:var(--warn)}
+  .ref .rbadge.flip{background:var(--badbg);color:var(--bad)}
+  .ref .rname{font-size:14.5px;font-weight:800;margin:9px 0 3px;color:var(--ink)}
+  .ref .rnum{font-size:13px;color:var(--ac);font-weight:800;margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .ref .rtxt{font-size:12.5px;color:var(--ink2);line-height:1.55}
+  .ref .rtxt b{color:var(--ink);font-weight:700}
+  .ref .rsrc{font-size:11px;color:var(--mut);font-weight:700;margin-top:9px}
+  .ref.mine{border-style:dashed;border-color:var(--ac);background:var(--acbg)}
+  .ref.mine .rname{color:var(--ac)}
+  .ref.mine .rbadge{background:var(--card);color:var(--ac);border:1px solid var(--acln)}
   footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.8}
   footer a{color:var(--ac);text-decoration:none;font-weight:600}
 </style>
@@ -229,6 +249,42 @@
       <p>규칙 기반이라 <b>동일 입력 → 동일 결과</b>입니다. 모든 업무·수치·사례는 <b>가상 데이터</b>이며 실제 자동화 의사결정에 그대로 쓸 수 없습니다.</p>
     </div>
   </details>
+
+  <section class="refs">
+    <h2><span>📚</span>업계 레퍼런스 — AI로 ROI를 개선한 실제 사례</h2>
+    <p class="rsub">AI 자동화의 효과는 널리 주장되지만 <b>독립적으로 측정·검증된 사례는 드뭅니다.</b> 대부분은 기업 자체보고나 전망치이고, 일부는 나중에 번복됐습니다. 그래서 이 데모는 외부 주장을 인용하는 데 그치지 않고 <b>실제 모델로 직접 측정한 수치</b>로 효과를 증명하는 것을 목표로 합니다.</p>
+    <div class="refgrid">
+      <a class="ref" href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">
+        <span class="rbadge ac">학술 · 독립측정</span>
+        <div class="rname">고객지원 상담원 생산성</div>
+        <div class="rnum">+14% <span style="color:var(--mut);font-weight:700">(저숙련 +34%)</span></div>
+        <div class="rtxt">상담원 5,179명에 생성형 AI 어시스턴트를 단계적으로 도입 → 시간당 처리 건수 14% 증가. 신입·저숙련일수록 효과가 컸다.</div>
+        <div class="rsrc">📄 Brynjolfsson·Li·Raymond, NBER 2023 → QJE 2025 게재</div>
+      </a>
+      <div class="ref">
+        <span class="rbadge flip">자체보고 · 이후 번복</span>
+        <div class="rname">Klarna 고객상담 자동화</div>
+        <div class="rnum">처리시간 11분 → 2분 미만</div>
+        <div class="rtxt">OpenAI 어시스턴트가 첫 달 230만 건(전체 2/3) 처리 = 상담원 700명 분량. 단, 2025년 CEO가 "비용만 보고 자동화해 품질이 떨어졌다"며 사람 상담원 일부 복귀.</div>
+        <div class="rsrc">📰 Klarna 2024 발표 + 2025 CEO 번복 보도 (감사 수치 아님)</div>
+      </div>
+      <a class="ref" href="https://openai.com/index/morgan-stanley/" target="_blank" rel="noopener">
+        <span class="rbadge self">기업 자체보고</span>
+        <div class="rname">Morgan Stanley 어드바이저 지원</div>
+        <div class="rnum">답변 가능 문서 7천 → 10만 건</div>
+        <div class="rtxt">어드바이저 팀 98%+가 사내 어시스턴트 사용. 배포 전 <b>eval(평가) 프레임워크로 전 유즈케이스를 검증</b>한 것이 핵심 방법론.</div>
+        <div class="rsrc">🏦 OpenAI 고객 사례 (자체보고)</div>
+      </a>
+      <div class="ref mine">
+        <span class="rbadge">본 데모 · 실측 예정</span>
+        <div class="rname">로컬 LLM 실측 벤치마크</div>
+        <div class="rnum" id="benchNum">측정 준비 중 —</div>
+        <div class="rtxt">같은 고객문의를 실제 로컬 모델로 돌려 <b>건당 시간 · 토큰 · 분류 정확도</b>를 측정하고, 수작업 기준(업계 평균 상담 ~3분대)과 비교해 절감 시간·비용을 재현 가능하게 계산합니다.</div>
+        <div class="rsrc">🧪 benchmark/bench.py — 측정값으로 업데이트 예정</div>
+      </div>
+    </div>
+    <p class="rsub" style="margin:14px 0 0;color:var(--mut)">※ 외부 사례 수치는 각 출처의 공개 발표 기준이며 본 데모와 무관합니다. 본 데모 입력은 모두 <b>가상 데이터</b>입니다.</p>
+  </section>
 
   <footer>
     업무 자동화 적합도 진단 데모 · 모든 데이터는 가상<br>
