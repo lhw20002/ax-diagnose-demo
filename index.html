@@ -123,6 +123,17 @@
   .cite .ct{font-size:13px;font-weight:800;color:var(--ac)}
   .cite .cs{font-size:11px;font-weight:700;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
   .cite .cx{font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .tblwrap{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  .tblwrap summary{font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;list-style:none}
+  .tblwrap summary::-webkit-details-marker{display:none}
+  .tblwrap summary::before{content:"▸ ";color:var(--mut)}
+  .tblwrap[open] summary::before{content:"▾ "}
+  .tblwrap table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:12.5px}
+  .tblwrap caption{text-align:left;font-weight:800;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:12px 0 4px}
+  .tblwrap th,.tblwrap td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line2)}
+  .tblwrap th{color:var(--mut);font-weight:700}
+  .tblwrap td.n,.tblwrap th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .tblwrap td.n{font-weight:700;color:var(--ink)}
   footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.8}
   footer a{color:var(--ac);text-decoration:none;font-weight:600}
 </style>
@@ -260,8 +271,8 @@ function render(t){
 
   const R=52,C=2*Math.PI*R,off=C*(1-total/100);
   let h=`<div class="rtop">
-    <div class="gauge">
-      <svg width="118" height="118" viewBox="0 0 118 118">
+    <div class="gauge" role="img" aria-label="종합 자동화 적합도 ${total}점 / 100점, ${g.t}">
+      <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
         <circle cx="59" cy="59" r="${R}" fill="none" stroke="var(--track)" stroke-width="11"/>
         <circle cx="59" cy="59" r="${R}" fill="none" stroke="${g.gc}" stroke-width="11" stroke-linecap="round"
           stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
@@ -279,7 +290,7 @@ function render(t){
   h+=`<div class="sec"><h3><span class="ic">📊</span>적합도 구성 점수</h3>`;
   for(const k in dim){h+=`<div class="bar" title="${DIM[k]}: ${RECO[k]}">
     <div class="r"><span class="nm">${DIM[k]}</span><span class="vl">${dim[k]}</span></div>
-    <div class="tk"><div class="fl" style="width:${dim[k]}%"></div></div></div>`;}
+    <div class="tk" role="progressbar" aria-valuenow="${dim[k]}" aria-valuemin="0" aria-valuemax="100" aria-label="${DIM[k]} ${dim[k]}점"><div class="fl" style="width:${dim[k]}%"></div></div></div>`;}
   h+=`</div>`;
 
   h+=`<div class="sec"><h3><span class="ic">🤖</span>자동화 방식 추천</h3>`;
@@ -300,6 +311,14 @@ function render(t){
   if(cites.length)cites.forEach(({s,d})=>h+=`<li><div class="ch"><span class="ct">${d.title}</span><span class="cs">유사도 ${s.toFixed(3)}</span></div><div class="cx">${d.text}</div></li>`);
   else h+=`<li><div class="cx">관련 사례를 찾지 못했습니다.</div></li>`;
   h+=`</ul></div>`;
+
+  h+=`<details class="tblwrap"><summary>데이터 표로 보기</summary>
+    <table><caption>적합도 구성 점수</caption><thead><tr><th scope="col">항목</th><th scope="col" class="n">점수 / 100</th></tr></thead><tbody>`;
+  for(const k in dim)h+=`<tr><td>${DIM[k]}</td><td class="n">${dim[k]}</td></tr>`;
+  h+=`<tr><td><b>종합 적합도</b></td><td class="n">${total}</td></tr></tbody></table>
+    <table><caption>자동화 방식 적합도</caption><thead><tr><th scope="col">방식</th><th scope="col" class="n">적합</th></tr></thead><tbody>`;
+  paths.forEach((p,i)=>h+=`<tr><td>${p.name}${i===0?' · 추천':''}</td><td class="n">${p.fit}</td></tr>`);
+  h+=`</tbody></table></details>`;
 
   $('report').innerHTML=h;
 }
