@@ -6,6 +6,8 @@
 
 **🔗 라이브 데모 → https://ax-diagnose.vercel.app** (브라우저에서 바로 실행)
 
+[![업무 자동화 적합도 진단 데모 화면](docs/screenshot.jpg)](https://ax-diagnose.vercel.app)
+
 > ⚠️ **모든 업무·수치·사례는 가상 데이터입니다.** 실제 조직·데이터와 무관하며, 접근 방식을 보여주기 위한 데모입니다.
 
 ## 아키텍처
