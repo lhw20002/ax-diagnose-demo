@@ -176,6 +176,49 @@
   .ref.mine{border-style:dashed;border-color:var(--ac);background:var(--acbg)}
   .ref.mine .rname{color:var(--ac)}
   .ref.mine .rbadge{background:var(--card);color:var(--ac);border:1px solid var(--acln)}
+  .proof{margin-bottom:18px}
+  .phead{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .ptag{font-size:11px;font-weight:800;color:var(--good);background:var(--goodbg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .proof h2{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.22}
+  .psub{font-size:13px;color:var(--ink2);line-height:1.6;max-width:76ch;margin:9px 0 18px}
+  .psub b{color:var(--ink);font-weight:700}
+  .psub code{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--ac);font-weight:700}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+  @media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .tile{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:14px 15px}
+  .tile .tl{font-size:10.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+  .tile .tv{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .tile .tx{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.4}
+  .psec{font-size:14.5px;font-weight:800;margin:24px 0 12px;display:flex;align-items:center;gap:7px}
+  .ctbl{width:100%;border-collapse:collapse;font-size:13px}
+  .ctbl th,.ctbl td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line2)}
+  .ctbl th{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;font-weight:800}
+  .ctbl td.n,.ctbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .ctbl td.win{color:var(--good);font-weight:800}
+  .ctbl td.lose{color:var(--warn);font-weight:700}
+  .ctbl td.nm{font-weight:700;color:var(--ink2)}
+  .pnote{font-size:12.5px;color:var(--ink2);line-height:1.6;background:var(--warnbg);border:1px solid var(--warnln);border-radius:10px;padding:12px 14px;margin-top:12px}
+  .pnote b{color:var(--ink);font-weight:700}
+  .roi{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:720px){.roi{grid-template-columns:1fr}}
+  .mchips{display:flex;gap:7px;margin-bottom:14px}
+  .roi-out{background:var(--acbg);border:1px solid var(--acln);border-radius:13px;padding:16px 18px}
+  .roi-out .biglb{font-size:12px;color:var(--ink2);font-weight:700;margin-bottom:4px}
+  .roi-out .big{font-size:31px;font-weight:800;color:var(--ac);letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:8px}
+  .roi-out .row{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-top:1px solid var(--acln)}
+  .roi-out .row .k{color:var(--ink2)}
+  .roi-out .row .v{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .ba{margin-top:20px}
+  .ba .bar2{margin:10px 0}
+  .ba .bl{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;font-weight:700;color:var(--ink2)}
+  .ba .trk{height:24px;border-radius:7px;background:var(--track);overflow:hidden}
+  .ba .fl2{height:100%;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .qa{margin:4px 0}
+  .qab{padding:12px 0;border-bottom:1px solid var(--line2)}
+  .qab:last-child{border-bottom:none}
+  .qq{font-size:12.5px;color:var(--ink2);line-height:1.5;margin-bottom:6px}
+  .qcat{font-size:10.5px;font-weight:800;color:var(--ac);background:var(--acbg);border:1px solid var(--acln);border-radius:5px;padding:1px 7px;margin-right:6px}
+  .qaa{font-size:12.5px;color:var(--ink);line-height:1.55;background:var(--card2);border:1px solid var(--line2);border-left:3px solid var(--ac);border-radius:8px;padding:9px 12px}
   footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.8}
   footer a{color:var(--ac);text-decoration:none;font-weight:600}
 </style>
@@ -193,6 +236,65 @@
       <button class="btn" id="themeBtn" type="button" aria-label="밝기 테마 전환">🌙 다크</button>
     </div>
   </header>
+
+  <section class="proof card pad">
+    <div class="phead">
+      <span class="eyebrow"><span class="dot"></span>실측 벤치마크</span>
+      <span class="ptag">● 실제 측정값</span>
+    </div>
+    <h2>같은 작업을 로컬 LLM으로 직접 돌려, 비용 절감을 측정했습니다</h2>
+    <p class="psub">고객 문의 15건을 <b>실제 로컬 모델</b>로 분류·답변시켜 <b>건당 시간·토큰·정확도를 측정</b>했습니다. 아래는 가정이 아니라 <b>측정값</b>입니다. (문의 내용은 가상, 측정 성능은 실측 — <code>benchmark/bench.py</code>)</p>
+
+    <div class="tiles">
+      <div class="tile"><div class="tl">분류 정확도</div><div class="tv" style="color:var(--good)">93.3%</div><div class="tx">15건 중 14건 정답</div></div>
+      <div class="tile"><div class="tl">건당 처리시간</div><div class="tv">19.8<span style="font-size:15px">초</span></div><div class="tx">정상 ~14.8초 (첫 호출 콜드스타트 제외)</div></div>
+      <div class="tile"><div class="tl">건당 토큰</div><div class="tv">670</div><div class="tx">프롬프트+생성 합계</div></div>
+      <div class="tile"><div class="tl">사람 대비 속도</div><div class="tv">~9<span style="font-size:15px">배</span></div><div class="tx">수작업 3분 → 19.8초</div></div>
+    </div>
+
+    <h3 class="psec">🧪 모델 2종 실측 비교 — "큰 모델이 늘 낫지 않다"</h3>
+    <table class="ctbl">
+      <thead><tr><th>항목</th><th class="n">gemma4:26b</th><th class="n">qwen3.5:35b</th></tr></thead>
+      <tbody>
+        <tr><td class="nm">분류 정확도</td><td class="n win">93.3%</td><td class="n lose">80.0%</td></tr>
+        <tr><td class="nm">건당 처리시간 (평균)</td><td class="n win">19.8초</td><td class="n lose">54.3초</td></tr>
+        <tr><td class="nm">건당 토큰</td><td class="n win">670</td><td class="n lose">1,824</td></tr>
+        <tr><td class="nm">출력 실패</td><td class="n win">0건</td><td class="n lose">2건</td></tr>
+      </tbody>
+    </table>
+    <p class="pnote">추론 특화 <b>qwen3.5:35b</b>는 파라미터가 더 크지만 이 분류 작업에선 <b>2.7배 느리고 정확도도 낮았으며(80%)</b>, 2건은 과도한 추론으로 끝내 답을 내지 못했습니다. <b>작업에 맞는 모델을 고르는 판단</b>이 성능·비용을 가릅니다 — 벤더 슬라이드가 아니라 실측으로만 보이는 지점입니다. (측정일 2026-11-28, Ollama)</p>
+
+    <h3 class="psec">💰 비용 절감 계산 — 가정은 조정 가능, AI 성능은 실측 고정</h3>
+    <div class="roi">
+      <div class="roi-in">
+        <div class="mchips" id="mchips"></div>
+        <div class="fld"><div class="top"><span>월 문의 건수</span><span class="v" id="mMv"></span></div>
+          <input type="range" id="mM" min="200" max="20000" step="100" value="3000" oninput="calcROI()"></div>
+        <div class="fld"><div class="top"><span>수작업 건당 시간</span><span class="v" id="mManv"></span></div>
+          <input type="range" id="mMan" min="1" max="10" step="0.5" value="3" oninput="calcROI()">
+          <div class="hint">업계 평균 상담 ~3분 · 토스뱅크 사례는 5분</div></div>
+        <div class="fld"><div class="top"><span>AI 후 사람 검수</span><span class="v" id="mRevv"></span></div>
+          <input type="range" id="mRev" min="0" max="3" step="0.5" value="0.5" oninput="calcROI()">
+          <div class="hint">오분류 회수 포함, 보수적으로 가정</div></div>
+        <div class="fld" style="margin-bottom:0"><div class="top"><span>처리 인건비 (시급·가정)</span><span class="v" id="mWagev"></span></div>
+          <input type="range" id="mWage" min="10000" max="40000" step="1000" value="13000" oninput="calcROI()"></div>
+      </div>
+      <div class="roi-out" id="roiOut"></div>
+    </div>
+    <div class="ba" id="ba"></div>
+
+    <details class="tblwrap" style="margin-top:20px">
+      <summary>실제 모델 출력 보기 — gemma4:26b (문의는 가상, 답변은 실제 생성)</summary>
+      <div class="qa">
+        <div class="qab"><div class="qq"><span class="qcat">배송 ✓</span>지난주 월요일에 주문한 상품이 아직도 안 왔어요. 송장번호 조회해도 '상품준비중'에서 안 바뀌는데 언제 받을 수 있나요?</div>
+          <div class="qaa">안녕하세요, 고객님. 주문하신 상품의 배송이 지연되어 이용에 불편을 드려 정말 죄송합니다. 현재 상품 준비 상태를 담당 부서에 확인하여 최대한 빠르게 안내해 드릴 수 있도록 하겠습니다.</div></div>
+        <div class="qab"><div class="qq"><span class="qcat">결제 ✓</span>결제했는데 카드만 승인되고 주문내역에는 안 떠요. 이중결제 된 건 아닌지 확인 부탁드려요.</div>
+          <div class="qaa">결제 후 주문 내역이 확인되지 않아 많이 당황하셨을 것 같습니다. 결제 승인 내역과 주문 상태를 즉시 확인하여 이중 결제 여부를 신속히 파악해 드리겠습니다. 정확한 확인을 위해 결제하신 카드사명과 결제 일시를 함께 말씀해 주시면 감사하겠습니다.</div></div>
+        <div class="qab"><div class="qq"><span class="qcat">계정 ✓</span>다른 사람 명의로 가입된 것 같은 알림이 왔어요. 제 계정 보안이 걱정됩니다. 어떻게 하죠?</div>
+          <div class="qaa">계정 보안 문제로 인해 많이 놀라셨을 것 같습니다. 즉시 비밀번호를 변경해 주시고, 추가적인 피해 방지를 위해 고객센터로 상세 내용을 문의해 주시기 바랍니다. 신속하게 확인하여 도움을 드리겠습니다.</div></div>
+      </div>
+    </details>
+  </section>
 
   <div class="grid">
     <div class="card pad">
@@ -296,13 +398,13 @@
         <div class="rsrc">📰 Klarna 2024 발표 + 2025 CEO 번복 보도 (감사 수치 아님)</div>
       </div>
 
-      <div class="ref mine">
-        <span class="rbadge">본 데모 · 실측 예정</span>
+      <a class="ref mine" href="https://github.com/lhw20002/ax-diagnose-demo/tree/main/benchmark/results" target="_blank" rel="noopener">
+        <span class="rbadge">본 데모 · 실측 완료 ✓</span>
         <div class="rname">로컬 LLM 실측 벤치마크</div>
-        <div class="rnum" id="benchNum">측정 준비 중 —</div>
-        <div class="rtxt">위 사례들은 대부분 <b>기업 자체보고</b>이거나(토스·LG CNS·Klarna) 거시 평균(한국은행)입니다. 이 데모는 같은 고객문의를 <b>실제 로컬 모델로 돌려 건당 시간·토큰·분류 정확도를 측정</b>하고, 수작업 기준과 비교해 절감 시간·비용을 재현 가능하게 계산합니다.</div>
-        <div class="rsrc">🧪 benchmark/bench.py — 측정값으로 업데이트 예정</div>
-      </div>
+        <div class="rnum" id="benchNum">건당 19.8초 · 정확도 93.3% (gemma4:26b)</div>
+        <div class="rtxt">위 사례들은 대부분 <b>기업 자체보고</b>이거나(토스·LG CNS·Klarna) 거시 평균(한국은행)입니다. 이 데모는 같은 고객문의를 <b>실제 로컬 모델로 돌려 측정</b>했습니다 — 위쪽 "실측 벤치마크" 섹션에서 모델 비교와 절감액 계산을 직접 확인하세요. 원시 결과 JSON도 공개.</div>
+        <div class="rsrc">🧪 benchmark/results/ — gemma4:26b · qwen3.5:35b 실측 (2026-11-28)</div>
+      </a>
     </div>
     <p class="rsub" style="margin:14px 0 0;color:var(--mut)">※ 외부 사례 수치는 각 출처의 공개 발표 기준이며 본 데모와 무관합니다. 본 데모 입력은 모두 <b>가상 데이터</b>입니다.</p>
   </section>
@@ -473,6 +575,43 @@ $('struct').oninput=e=>{cur.struct=+e.target.value;$('structV').textContent=cur.
 $('exc').oninput=e=>{cur.exc=+e.target.value;$('excV').textContent=cur.exc+"%";mark(null);render(cur);};
 $('mins').oninput=e=>{cur.mins=+e.target.value;$('minsV').textContent=cur.mins+"분";mark(null);render(cur);};
 syncInputs();mark('inv');render(cur);
+
+// ---------- 실측 ROI (benchmark/results 실측값) ----------
+const BENCH={
+  gemma:{name:"gemma4:26b",acc:93.3,sec:19.79,tok:670,fail:0},
+  qwen :{name:"qwen3.5:35b",acc:80.0,sec:54.25,tok:1824,fail:2},
+};
+let roiM='gemma';
+['gemma','qwen'].forEach(k=>{
+  const b=document.createElement('button');b.className='chip'+(k==='gemma'?' on':'');
+  b.textContent=BENCH[k].name;b.dataset.m=k;
+  b.onclick=()=>{roiM=k;document.querySelectorAll('#mchips .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===k));calcROI();};
+  $('mchips').appendChild(b);
+});
+function calcROI(){
+  const m=BENCH[roiM];
+  const M=+$('mM').value,manual=+$('mMan').value,rev=+$('mRev').value,wage=+$('mWage').value;
+  $('mMv').textContent=M.toLocaleString()+'건';$('mManv').textContent=manual+'분';
+  $('mRevv').textContent=rev+'분';$('mWagev').textContent=wage.toLocaleString()+'원';
+  const aiMin=m.sec/60;
+  const perSaved=Math.max(0,manual-(aiMin+rev))*(m.acc/100);
+  const savedMin=M*perSaved,savedH=savedMin/60,savedCost=savedH*wage;
+  const beforeMin=M*manual,afterMin=Math.max(0,beforeMin-savedMin);
+  const pct=beforeMin>0?(1-afterMin/beforeMin)*100:0;
+  $('roiOut').innerHTML=`
+    <div class="biglb">월 절감 비용 · ${m.name} 기준</div>
+    <div class="big">${Math.round(savedCost).toLocaleString()}원</div>
+    <div class="row"><span class="k">건당 절감 시간</span><span class="v">${perSaved.toFixed(2)}분</span></div>
+    <div class="row"><span class="k">월 절감 시간</span><span class="v">${savedH.toFixed(0)}시간</span></div>
+    <div class="row"><span class="k">연 절감 비용</span><span class="v">${Math.round(savedCost*12).toLocaleString()}원</span></div>
+    <div class="row"><span class="k">AI 실측 성능</span><span class="v">${m.sec}초 · 정확도 ${m.acc}%</span></div>`;
+  $('ba').innerHTML=`
+    <div class="bar2"><div class="bl"><span>사람 수작업</span><span>월 ${Math.round(beforeMin/60).toLocaleString()}시간</span></div>
+      <div class="trk"><div class="fl2" style="width:100%;background:var(--mut)">${manual}분 × ${M.toLocaleString()}건</div></div></div>
+    <div class="bar2"><div class="bl"><span>AI 초안 + 사람 검수</span><span>월 ${Math.round(afterMin/60).toLocaleString()}시간</span></div>
+      <div class="trk"><div class="fl2" style="width:${Math.max(6,afterMin/beforeMin*100).toFixed(1)}%;background:linear-gradient(90deg,var(--ac),var(--ac2));min-width:84px">${pct.toFixed(0)}% 절감</div></div></div>`;
+}
+calcROI();
 
 // ---------- 테마 토글 (다크/라이트, 뷰어별 localStorage) ----------
 (function(){
