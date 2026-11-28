@@ -355,60 +355,6 @@
     </div>
   </details>
 
-  <section class="refs">
-    <h2><span>📚</span>업계 레퍼런스 — AI로 ROI를 개선한 실제 사례</h2>
-    <p class="rsub">AI 자동화의 효과는 널리 주장되지만 <b>독립적으로 측정·검증된 사례는 드뭅니다.</b> 대부분은 기업 자체보고나 전망치이고, 일부는 나중에 번복됐습니다. 그래서 이 데모는 외부 주장을 인용하는 데 그치지 않고 <b>실제 모델로 직접 측정한 수치</b>로 효과를 증명하는 것을 목표로 합니다.</p>
-    <div class="refgrid">
-      <div class="glab">🇰🇷 국내 사례</div>
-      <a class="ref" href="https://www.ftoday.co.kr/news/articleView.html?idxno=366800" target="_blank" rel="noopener">
-        <span class="rbadge self">기업 발표 · 상담 직결</span>
-        <div class="rname">토스뱅크 AI 채팅 상담</div>
-        <div class="rnum">상담시간 5분 → 30초 (−90%)</div>
-        <div class="rtxt">상담원 연결 시 통상 5분 이상 걸리던 상담을 AI 에이전트가 약 30초로 단축, 전 고객 확대. 압류서류 OCR 처리도 건당 1분대로.</div>
-        <div class="rsrc">🏦 토스뱅크 발표 (2025) · 고객문의 분류·응대 영역</div>
-      </a>
-      <a class="ref" href="https://zdnet.co.kr/view/?no=20260213094513" target="_blank" rel="noopener">
-        <span class="rbadge self">기업 발표 · ROI 지표</span>
-        <div class="rname">LG CNS 사내 AX</div>
-        <div class="rnum">보고서 12시간 → 20분</div>
-        <div class="rtxt">품질보증 보고서 작업을 12시간 → 약 20분(수작업 90%↓). 채용 서류검토 시간 <b>38% 단축 + ROI 지표 확보</b>, 개발 생산성 평균 26.1%↑.</div>
-        <div class="rsrc">🏢 LG CNS 고객·사내 사례 (자체 공개)</div>
-      </a>
-      <div class="ref">
-        <span class="rbadge ac">공공 · 거시지표</span>
-        <div class="rname">국내 근로자 평균 (한국은행)</div>
-        <div class="rnum">업무시간 절감률 3.8% → 9.2%</div>
-        <div class="rtxt">생성형 AI 업무 활용률 51.8%→66.5%, 평균 절감률 9.2%로 상승. 단 <b>절감률과 실제 처리량·품질 개선의 상관은 여전히 약함</b>으로 분석.</div>
-        <div class="rsrc">🏛 한국은행 보고서 (국내 전체 평균)</div>
-      </div>
-
-      <div class="glab">🌐 해외 · 학술</div>
-      <a class="ref" href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">
-        <span class="rbadge ac">학술 · 독립측정</span>
-        <div class="rname">고객지원 상담원 생산성</div>
-        <div class="rnum">+14% <span style="color:var(--mut);font-weight:700">(저숙련 +34%)</span></div>
-        <div class="rtxt">상담원 5,179명에 생성형 AI 어시스턴트를 단계적으로 도입 → 시간당 처리 건수 14% 증가. 신입·저숙련일수록 효과가 컸다.</div>
-        <div class="rsrc">📄 Brynjolfsson·Li·Raymond, NBER 2023 → QJE 2025 게재</div>
-      </a>
-      <div class="ref">
-        <span class="rbadge flip">자체보고 · 이후 번복</span>
-        <div class="rname">Klarna 고객상담 자동화</div>
-        <div class="rnum">처리시간 11분 → 2분 미만</div>
-        <div class="rtxt">OpenAI 어시스턴트가 첫 달 230만 건(전체 2/3) 처리 = 상담원 700명 분량. 단, 2025년 CEO가 "비용만 보고 자동화해 품질이 떨어졌다"며 사람 상담원 일부 복귀.</div>
-        <div class="rsrc">📰 Klarna 2024 발표 + 2025 CEO 번복 보도 (감사 수치 아님)</div>
-      </div>
-
-      <a class="ref mine" href="https://github.com/lhw20002/ax-diagnose-demo/tree/main/benchmark/results" target="_blank" rel="noopener">
-        <span class="rbadge">본 데모 · 실측 완료 ✓</span>
-        <div class="rname">로컬 LLM 실측 벤치마크</div>
-        <div class="rnum" id="benchNum">건당 19.8초 · 정확도 93.3% (gemma4:26b)</div>
-        <div class="rtxt">위 사례들은 대부분 <b>기업 자체보고</b>이거나(토스·LG CNS·Klarna) 거시 평균(한국은행)입니다. 이 데모는 같은 고객문의를 <b>실제 로컬 모델로 돌려 측정</b>했습니다 — 위쪽 "실측 벤치마크" 섹션에서 모델 비교와 절감액 계산을 직접 확인하세요. 원시 결과 JSON도 공개.</div>
-        <div class="rsrc">🧪 benchmark/results/ — gemma4:26b · qwen3.5:35b 실측 (2026-11-28)</div>
-      </a>
-    </div>
-    <p class="rsub" style="margin:14px 0 0;color:var(--mut)">※ 외부 사례 수치는 각 출처의 공개 발표 기준이며 본 데모와 무관합니다. 본 데모 입력은 모두 <b>가상 데이터</b>입니다.</p>
-  </section>
-
   <footer>
     업무 자동화 적합도 진단 데모 · 모든 데이터는 가상<br>
     <a href="https://github.com/lhw20002/ax-diagnose-demo" target="_blank" rel="noopener">소스 코드</a> ·
