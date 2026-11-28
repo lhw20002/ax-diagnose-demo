@@ -1,0 +1,10 @@
+{
+  "_note": "가상 데이터 데모용 가중치. 실제 운영에서는 수요기관·품목별로 튜닝.",
+  "weights": {
+    "certification": 0.30,
+    "track_record": 0.20,
+    "price": 0.15,
+    "agency_fit": 0.20,
+    "contract": 0.15
+  }
+}

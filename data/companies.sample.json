@@ -1,0 +1,44 @@
+[
+  {
+    "id": "gaon",
+    "name": "(주)가온전자 [가상]",
+    "product": "지능형 CCTV 영상감시 장치",
+    "certs": ["ISO9001"],
+    "has_gs_cert": false,
+    "innovation_product": false,
+    "procurement_records": 1,
+    "price_index": 1.02,
+    "target_agencies": ["지자체"],
+    "mas_eligible": false,
+    "company_age": 4,
+    "rnd_ratio": 0.07
+  },
+  {
+    "id": "hae",
+    "name": "(주)해밀소재 [가상]",
+    "product": "친환경 건축용 단열 패널",
+    "certs": ["ISO9001", "환경표지"],
+    "has_gs_cert": false,
+    "innovation_product": true,
+    "procurement_records": 4,
+    "price_index": 0.93,
+    "target_agencies": ["교육청", "지자체", "공공기관"],
+    "mas_eligible": true,
+    "company_age": 9,
+    "rnd_ratio": 0.11
+  },
+  {
+    "id": "mir",
+    "name": "(주)미르테크 [가상]",
+    "product": "출입통제·근태관리 SaaS",
+    "certs": ["ISO9001", "ISO27001"],
+    "has_gs_cert": true,
+    "innovation_product": false,
+    "procurement_records": 7,
+    "price_index": 0.97,
+    "target_agencies": ["중앙부처", "지자체", "교육청", "공공기관"],
+    "mas_eligible": true,
+    "company_age": 12,
+    "rnd_ratio": 0.15
+  }
+]
