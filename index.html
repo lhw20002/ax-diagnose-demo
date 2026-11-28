@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>업무 자동화 적합도 진단 (데모)</title>
 <meta name="description" content="반복 업무의 자동화 적합도를 규칙 점수화 + 자동화 방식 추천 + 모범사례 RAG로 자동 진단하는 데모 (가상 데이터).">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ax-diagnose.vercel.app">
+<meta property="og:title" content="업무 자동화 적합도 진단 (데모)">
+<meta property="og:description" content="반복 업무의 자동화 적합도를 규칙 점수화 + 방식 추천 + 모범사례 RAG로 진단하는 인터랙티브 데모. (가상 데이터)">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="업무 자동화 적합도 진단 (데모)">
+<meta name="twitter:description" content="반복 업무의 자동화 적합도를 규칙 점수화 + 방식 추천 + 모범사례 RAG로 진단. (가상 데이터)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><rect x='8' y='17' width='3.6' height='8' rx='1.6' fill='white'/><rect x='14.2' y='12' width='3.6' height='13' rx='1.6' fill='white'/><rect x='20.4' y='7' width='3.6' height='18' rx='1.6' fill='white'/></svg>">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
 <style>
@@ -128,6 +137,7 @@
       <span class="pill virt">⚠ 가상 데이터</span>
       <span class="pill demo">DEMO</span>
       <a class="btn" href="https://github.com/lhw20002/ax-diagnose-demo" target="_blank" rel="noopener">▲ GitHub 소스</a>
+      <button class="btn" id="themeBtn" type="button" aria-label="밝기 테마 전환">🌙 다크</button>
     </div>
   </header>
 
@@ -322,6 +332,18 @@ $('struct').oninput=e=>{cur.struct=+e.target.value;$('structV').textContent=cur.
 $('exc').oninput=e=>{cur.exc=+e.target.value;$('excV').textContent=cur.exc+"%";mark(null);render(cur);};
 $('mins').oninput=e=>{cur.mins=+e.target.value;$('minsV').textContent=cur.mins+"분";mark(null);render(cur);};
 syncInputs();mark('inv');render(cur);
+
+// ---------- 테마 토글 (다크/라이트, 뷰어별 localStorage) ----------
+(function(){
+  const b=document.getElementById('themeBtn'),root=document.documentElement;
+  let saved=null;try{saved=localStorage.getItem('axd-theme')}catch(e){}
+  if(saved==='dark'||saved==='light')root.dataset.theme=saved;
+  const isDark=()=>{const d=root.dataset.theme;return d==='dark'||(!d&&matchMedia('(prefers-color-scheme:dark)').matches);};
+  const upd=()=>{b.textContent=isDark()?'☀ 라이트':'🌙 다크';};
+  upd();
+  b.onclick=()=>{const next=isDark()?'light':'dark';root.dataset.theme=next;
+    try{localStorage.setItem('axd-theme',next)}catch(e){}upd();};
+})();
 </script>
 </body>
 </html>
