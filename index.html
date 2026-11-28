@@ -134,6 +134,18 @@
   .tblwrap th{color:var(--mut);font-weight:700}
   .tblwrap td.n,.tblwrap th.n{text-align:right;font-variant-numeric:tabular-nums}
   .tblwrap td.n{font-weight:700;color:var(--ink)}
+  .method{margin-top:18px;overflow:hidden}
+  .method>summary{padding:17px 20px;font-size:15px;font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+  .method>summary::-webkit-details-marker{display:none}
+  .method>summary::after{content:"▾";margin-left:auto;color:var(--mut);font-size:13px}
+  .method:not([open])>summary::after{content:"▸"}
+  .method .mbody{padding:4px 20px 20px;border-top:1px solid var(--line)}
+  .method h4{font-size:13px;font-weight:800;margin:16px 0 7px}
+  .method p{font-size:13px;color:var(--ink2);line-height:1.65;margin:0}
+  .method ul{margin:6px 0 0;padding-left:18px}
+  .method li{font-size:13px;color:var(--ink2);line-height:1.65;margin:2px 0}
+  .method b{color:var(--ink);font-weight:700}
+  .method code{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--ac);font-weight:700}
   footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.8}
   footer a{color:var(--ac);text-decoration:none;font-weight:600}
 </style>
@@ -188,6 +200,28 @@
 
     <div class="card pad" id="report"></div>
   </div>
+
+  <details class="method card">
+    <summary>🧠 작동 방식 (How it works)</summary>
+    <div class="mbody">
+      <h4>1. 규칙 기반 점수화</h4>
+      <p>5개 항목을 0~100으로 점수화해 가중 평균합니다.</p>
+      <ul>
+        <li><b>반복성</b> — 처리 빈도 (높을수록 자동화 가치 ↑)</li>
+        <li><b>규칙 명확성</b> — 판단 기준이 규칙으로 정의된 정도</li>
+        <li><b>입력 정형성</b> — 입력 데이터가 구조화된 정도</li>
+        <li><b>예외 안정성</b> — 예외 비율이 낮을수록 ↑</li>
+        <li><b>ROI 잠재</b> — 빈도 × 건당 소요시간 (월 절감 시간)</li>
+      </ul>
+      <p style="margin-top:7px">가중치: 규칙 명확성 <code>25%</code> · 반복·정형·ROI 각 <code>20%</code> · 예외 <code>15%</code></p>
+      <h4>2. 자동화 방식 추천</h4>
+      <p>업무 특성(자연어·시스템 연동·사람 판단 여부)과 항목 점수로 <b>RPA · OCR+RPA · 생성형 AI(LLM) · 규칙엔진 · 노코드</b>의 적합도를 각각 계산해 순위를 냅니다.</p>
+      <h4>3. 모범사례 RAG</h4>
+      <p>약점 항목과 추천 방식을 질의로 만들어, 자동화 모범사례 코퍼스를 <b>TF-IDF 코사인 유사도</b>로 검색해 근거로 인용합니다 (외부 API 없이 브라우저에서 동작).</p>
+      <h4>4. 재현성 · 면책</h4>
+      <p>규칙 기반이라 <b>동일 입력 → 동일 결과</b>입니다. 모든 업무·수치·사례는 <b>가상 데이터</b>이며 실제 자동화 의사결정에 그대로 쓸 수 없습니다.</p>
+    </div>
+  </details>
 
   <footer>
     업무 자동화 적합도 진단 데모 · 모든 데이터는 가상<br>
