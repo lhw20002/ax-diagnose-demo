@@ -3,283 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공공조달 진입 적합도 진단 (데모)</title>
-<meta name="description" content="규칙 점수화 + 진입 경로 추천 + 규정 RAG로 공공조달 진입 적합도를 자동 진단하는 데모 (가상 데이터).">
+<title>업무 자동화 적합도 진단 (데모)</title>
+<meta name="description" content="반복 업무의 자동화 적합도를 규칙 점수화 + 자동화 방식 추천 + 모범사례 RAG로 자동 진단하는 데모 (가상 데이터).">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-    --bg:#f4f5f8; --card:#fff; --ink:#1a1d24; --ink2:#4a515e; --mut:#868d9b;
-    --line:#e6e8ef; --ac:#2f44d6; --acbg:#eef0fe; --ok:#16935a; --warn:#b5730a;
-    --warnbg:#fef3c7; --warnbd:#fbbf24; --bar:#2f44d6; --track:#e9ebf3;
+    --bg:#eef0f6; --card:#ffffff; --card2:#fafbfe;
+    --ink:#13151b; --ink2:#464e5e; --mut:#8a92a4; --line:#e7e9f1; --line2:#eef0f6;
+    --ac:#4f46e5; --ac2:#6366f1; --acbg:#eef0fe; --acln:#dcdffb; --track:#eceef5;
+    --good:#059669; --goodbg:#e7f6ef; --info:#4f46e5; --infobg:#eef0fe;
+    --warn:#d97706; --warnbg:#fdf2e2; --warnln:#f6cf8e; --bad:#e11d48; --badbg:#fde8ed;
+    --shadow:0 1px 2px rgba(20,24,45,.05), 0 10px 30px rgba(20,24,45,.07);
+    --shadow-sm:0 1px 2px rgba(20,24,45,.06); --r:16px;
   }
-  :root:not([data-theme="light"]){}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#13151a; --card:#1b1e26; --ink:#eef0f5; --ink2:#b7bdca; --mut:#848b99;
-    --line:#2a2e38; --acbg:#20233a; --track:#2a2e38;
+    --bg:#0d0f15; --card:#161922; --card2:#1b1f2a; --ink:#f0f2f7; --ink2:#b4bbc9; --mut:#79818f;
+    --line:#262b36; --line2:#20242e; --acbg:#1e2140; --acln:#2b2f55; --track:#262b36;
+    --goodbg:#10241c; --infobg:#1e2140; --warnbg:#2a2012; --warnln:#5a4418; --badbg:#2a141c;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.4);
   }}
   :root[data-theme="dark"]{
-    --bg:#13151a; --card:#1b1e26; --ink:#eef0f5; --ink2:#b7bdca; --mut:#848b99;
-    --line:#2a2e38; --acbg:#20233a; --track:#2a2e38;
+    --bg:#0d0f15; --card:#161922; --card2:#1b1f2a; --ink:#f0f2f7; --ink2:#b4bbc9; --mut:#79818f;
+    --line:#262b36; --line2:#20242e; --acbg:#1e2140; --acln:#2b2f55; --track:#262b36;
+    --goodbg:#10241c; --infobg:#1e2140; --warnbg:#2a2012; --warnln:#5a4418; --badbg:#2a141c;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.4);
   }
-  body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;background:var(--bg);
-    color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
-  .wrap{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
-  header h1{font-size:23px;font-weight:800;letter-spacing:-.02em}
-  header .sub{color:var(--ink2);font-size:14px;margin-top:6px}
-  .banner{margin:14px 0 20px;background:var(--warnbg);color:var(--warn);border:1px solid var(--warnbd);
-    border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700}
-  .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-  .ghlink{font-size:12.5px;color:var(--ac);text-decoration:none;font-weight:700;border:1px solid var(--line);
-    padding:5px 10px;border-radius:8px}
-  .grid{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:4px}
-  @media (max-width:820px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card h2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
-  .presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
-  .preset{flex:1;min-width:84px;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:transparent;
-    color:var(--ink2);border-radius:9px;padding:8px 6px;cursor:pointer;transition:.12s}
-  .preset.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-  .fld{margin-bottom:13px}
-  .fld label{font-size:13px;font-weight:600;color:var(--ink2);display:flex;justify-content:space-between;align-items:center}
-  .fld .val{color:var(--ac);font-weight:800;font-variant-numeric:tabular-nums}
-  input[type=range]{width:100%;margin-top:7px;accent-color:var(--ac)}
-  .toggles{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
-  .tg{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--mut);
-    border-radius:20px;padding:6px 12px;cursor:pointer;user-select:none}
-  .tg.on{background:var(--acbg);color:var(--ac);border-color:var(--ac)}
-  .score-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
-  .score-head .name{font-size:17px;font-weight:800}
-  .score-head .prod{font-size:13px;color:var(--mut)}
-  .total{display:flex;align-items:center;gap:16px;margin:10px 0 20px}
-  .gauge{--v:0;width:92px;height:92px;border-radius:50%;flex:none;
-    background:conic-gradient(var(--ac) calc(var(--v)*1%), var(--track) 0);
-    display:grid;place-items:center;position:relative}
-  .gauge::before{content:"";position:absolute;inset:9px;background:var(--card);border-radius:50%}
-  .gauge b{position:relative;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
-  .total .lbl{font-size:13px;color:var(--ink2)}
-  .total .lbl .grade{font-size:19px;font-weight:800;color:var(--ink)}
-  .dim{margin:9px 0}
-  .dim .r{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
-  .dim .r b{font-variant-numeric:tabular-nums}
-  .track{height:8px;background:var(--track);border-radius:6px;overflow:hidden}
-  .fill{height:100%;background:var(--bar);border-radius:6px;transition:width .35s ease}
-  .sec{margin-top:22px}
-  .sec h3{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:7px}
-  .pathcard{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:8px}
-  .pathcard.best{border-color:var(--ac);background:var(--acbg)}
-  .pathcard .ph{display:flex;justify-content:space-between;align-items:center}
-  .pathcard .pn{font-weight:800;font-size:14px}
-  .pathcard.best .pn::after{content:"추천";font-size:10.5px;background:var(--ac);color:#fff;border-radius:5px;padding:1px 6px;margin-left:7px;vertical-align:2px}
-  .pathcard .pf{font-size:12.5px;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
-  .pathcard .pw{font-size:12.5px;color:var(--ink2);margin-top:4px}
-  .reco li,.cite li{list-style:none;font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--line)}
-  .reco li:last-child,.cite li:last-child{border-bottom:none}
-  .reco b,.cite b{color:var(--ink)}
-  .cite .rt{font-size:11.5px;color:var(--mut);float:right}
-  footer{margin-top:26px;font-size:12px;color:var(--mut);text-align:center;line-height:1.7}
-  footer a{color:var(--ac);text-decoration:none}
+  body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 600px at 80% -10%, var(--acbg), transparent 60%), var(--bg);
+    -webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:30px 18px 64px}
+  a{color:inherit}
+  header{margin-bottom:22px}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--ac);text-transform:uppercase}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px var(--acbg)}
+  h1{font-size:28px;font-weight:800;letter-spacing:-.025em;margin:10px 0 8px;line-height:1.2}
+  .lead{color:var(--ink2);font-size:15px;max-width:64ch}
+  .lead b{color:var(--ink);font-weight:700}
+  .hrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:15px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;border:1px solid transparent}
+  .pill.demo{background:var(--acbg);color:var(--ac);border-color:var(--acln)}
+  .pill.virt{background:var(--warnbg);color:var(--warn);border-color:var(--warnln)}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;border-radius:9px;padding:7px 13px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);transition:.14s}
+  .btn:hover{border-color:var(--ac);color:var(--ac)}
+  .grid{display:grid;grid-template-columns:332px 1fr;gap:18px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .pad{padding:20px}
+  .lab{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+  .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px;margin:12px 0 18px}
+  .seg button{flex:1;font-size:12px;font-weight:700;color:var(--ink2);background:transparent;border:0;border-radius:8px;padding:9px 3px;cursor:pointer;transition:.14s}
+  .seg button.on{background:var(--ac);color:#fff;box-shadow:0 2px 8px rgba(79,70,229,.35)}
+  .prod{font-size:12.5px;color:var(--mut);margin-bottom:18px;padding:10px 12px;background:var(--card2);border-radius:9px;border:1px solid var(--line2);line-height:1.5}
+  .prod b{color:var(--ink2);font-weight:700}
+  .fld{margin-bottom:16px}
+  .fld .top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--ink2)}
+  .fld .top .v{color:var(--ac);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+  .fld .hint{font-size:11px;color:var(--mut);margin-top:4px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--track);margin-top:10px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ac);border:3px solid var(--card);box-shadow:0 1px 4px rgba(79,70,229,.5);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ac);border:3px solid var(--card);cursor:pointer}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 13px;cursor:pointer;user-select:none;transition:.14s}
+  .chip:hover{border-color:var(--acln)}
+  .chip.on{background:var(--acbg);color:var(--ac);border-color:var(--ac)}
+  .rtop{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .gauge{position:relative;width:118px;height:118px;flex:none}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .vtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .gauge .vtxt b{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .gauge .vtxt span{font-size:10.5px;color:var(--mut);font-weight:700}
+  .rmeta .co{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .rmeta .pr{font-size:12.5px;color:var(--mut);margin-top:3px;max-width:34ch}
+  .grade{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:13px;font-weight:800;border-radius:999px;padding:5px 13px}
+  .grade .g{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .sec{margin-top:24px}
+  .sec:first-child{margin-top:0}
+  .sec h3{font-size:14.5px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .sec h3 .ic{font-size:15px}
+  .bar{margin:11px 0}
+  .bar .r{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px}
+  .bar .r .nm{color:var(--ink2);font-weight:600}
+  .bar .r .vl{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+  .bar .tk{height:9px;background:var(--track);border-radius:999px;overflow:hidden}
+  .bar .fl{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .5s cubic-bezier(.2,.8,.2,1);min-width:9px}
+  .path{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;transition:.14s}
+  .path.best{border-color:var(--ac);background:var(--acbg);box-shadow:0 2px 10px rgba(79,70,229,.1)}
+  .path .rk{width:26px;height:26px;flex:none;border-radius:8px;background:var(--card2);border:1px solid var(--line);display:grid;place-content:center;font-size:12.5px;font-weight:800;color:var(--mut)}
+  .path.best .rk{background:var(--ac);color:#fff;border-color:var(--ac)}
+  .path .bd{flex:1;min-width:0}
+  .path .pn{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .path.best .pn .tag{font-size:10px;background:var(--ac);color:#fff;border-radius:5px;padding:1px 7px;font-weight:800}
+  .path .pw{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.45}
+  .path .mt{width:62px;flex:none;text-align:right}
+  .path .mt .mv{font-size:15px;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+  .path .mt .mtk{height:5px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:5px}
+  .path .mt .mfl{height:100%;background:var(--ac);border-radius:999px}
+  .path:not(.best) .mt .mv{color:var(--ink2)}
+  .path:not(.best) .mt .mfl{background:var(--mut)}
+  .reco{list-style:none}
+  .reco li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:13px;color:var(--ink2);line-height:1.5}
+  .reco li:last-child{border-bottom:none}
+  .reco .ib{flex:none;width:22px;height:22px;border-radius:7px;background:var(--warnbg);color:var(--warn);display:grid;place-content:center;font-size:12px;font-weight:800}
+  .reco b{color:var(--ink);font-weight:700}
+  .cite{list-style:none}
+  .cite li{padding:12px 14px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--card2)}
+  .cite .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}
+  .cite .ct{font-size:13px;font-weight:800;color:var(--ac)}
+  .cite .cs{font-size:11px;font-weight:700;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .cite .cx{font-size:12.5px;color:var(--ink2);line-height:1.5}
+  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--mut);line-height:1.8}
+  footer a{color:var(--ac);text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>공공조달 진입 적합도 진단</h1>
-    <div class="sub">기업 프로필을 바꾸면 <b>규칙 점수화 → 진입 경로 추천 → 규정 RAG</b>로 진단 리포트가 실시간으로 생성됩니다.</div>
-    <div class="top">
-      <a class="ghlink" id="gh" href="https://github.com/lhw20002/ax-diagnose-demo" target="_blank" rel="noopener">▲ GitHub 소스 보기</a>
+    <span class="eyebrow"><span class="dot"></span>AX · 자동화 진단 데모</span>
+    <h1>업무 자동화 적합도 진단</h1>
+    <p class="lead">반복 업무의 프로필을 넣으면 <b>규칙 점수화 → 자동화 방식 추천 → 모범사례 RAG</b>가 돌아가 "이 업무를 자동화할 가치가 있는가, 어떻게 할 것인가"를 실시간으로 진단합니다. AX 담당자가 현업 업무를 뜯어 자동화 과제로 정의하는 과정을 재현했습니다.</p>
+    <div class="hrow">
+      <span class="pill virt">⚠ 가상 데이터</span>
+      <span class="pill demo">DEMO</span>
+      <a class="btn" href="https://github.com/lhw20002/ax-diagnose-demo" target="_blank" rel="noopener">▲ GitHub 소스</a>
     </div>
-    <div class="banner">⚠️ 모든 기업·수치·규정·경로 로직은 <u>가상 데이터</u>이며 실제와 무관합니다. 접근 방식을 보여주는 데모입니다.</div>
   </header>
 
   <div class="grid">
-    <!-- 입력 -->
-    <div class="card">
-      <h2>기업 프로필 (가상)</h2>
-      <div class="presets" id="presets"></div>
-
+    <div class="card pad">
+      <div class="lab">업무 프로필 · 가상</div>
+      <div class="seg" id="presets"></div>
+      <div class="prod" id="prod"></div>
       <div class="fld">
-        <label>제품/서비스 <span class="val" id="prodLbl" style="font-weight:600;color:var(--mut);font-size:12px"></span></label>
-      </div>
-
-      <div class="fld">
-        <label>조달 납품 실적 <span class="val" id="recVal">0건</span></label>
-        <input type="range" id="rec" min="0" max="10" step="1">
+        <div class="top"><span>처리 빈도</span><span class="v" id="freqV"></span></div>
+        <input type="range" id="freq" min="0" max="600" step="10">
       </div>
       <div class="fld">
-        <label>가격 경쟁력 <span class="val" id="priVal"></span></label>
-        <input type="range" id="pri" min="80" max="115" step="1">
-        <div style="font-size:11px;color:var(--mut);margin-top:3px">시장평균=100, 낮을수록 경쟁력</div>
+        <div class="top"><span>규칙 명확성</span><span class="v" id="ruleV"></span></div>
+        <input type="range" id="rule" min="0" max="100" step="5">
+        <div class="hint">판단 기준이 규칙으로 정의된 정도</div>
       </div>
       <div class="fld">
-        <label>업력 <span class="val" id="ageVal"></span></label>
-        <input type="range" id="age" min="1" max="20" step="1">
+        <div class="top"><span>입력 정형성</span><span class="v" id="structV"></span></div>
+        <input type="range" id="struct" min="0" max="100" step="5">
+        <div class="hint">입력 데이터가 구조화된 정도</div>
       </div>
       <div class="fld">
-        <label>타깃 수요기관 수 <span class="val" id="agVal"></span></label>
-        <input type="range" id="ag" min="1" max="4" step="1">
+        <div class="top"><span>예외 비율</span><span class="v" id="excV"></span></div>
+        <input type="range" id="exc" min="0" max="100" step="5">
+        <div class="hint">높을수록 자동화가 어려움</div>
       </div>
-
-      <div class="fld" style="margin-top:16px">
-        <label style="margin-bottom:6px;display:block">보유 요건</label>
-        <div class="toggles" id="toggles"></div>
+      <div class="fld">
+        <div class="top"><span>건당 소요시간</span><span class="v" id="minsV"></span></div>
+        <input type="range" id="mins" min="1" max="60" step="1">
+      </div>
+      <div class="fld" style="margin-bottom:0">
+        <div class="top" style="margin-bottom:2px"><span>업무 특성</span></div>
+        <div class="chips" id="chips"></div>
       </div>
     </div>
 
-    <!-- 리포트 -->
-    <div class="card" id="report"></div>
+    <div class="card pad" id="report"></div>
   </div>
 
   <footer>
-    공공조달 진입 적합도 진단 자동화 데모 · 가상 데이터 ·
-    <a href="https://github.com/lhw20002/ax-diagnose-demo" target="_blank" rel="noopener">소스 코드</a><br>
-    규칙 점수화 + 진입 경로 추천 + 규정 RAG 파이프라인을 브라우저에서 재현
+    업무 자동화 적합도 진단 데모 · 모든 데이터는 가상<br>
+    <a href="https://github.com/lhw20002/ax-diagnose-demo" target="_blank" rel="noopener">소스 코드</a> ·
+    규칙 점수화 + 자동화 방식 추천 + 모범사례 RAG 파이프라인을 브라우저에서 재현
   </footer>
 </div>
 
 <script>
 // ---------- 가상 데이터 ----------
-const COMPANIES = {
-  gaon:{name:"(주)가온전자 [가상]",product:"지능형 CCTV 영상감시 장치",certs:1,has_gs:false,innov:false,rec:1,price:102,age:4,agencies:1,mas:false,rnd:7},
-  hae :{name:"(주)해밀소재 [가상]",product:"친환경 건축용 단열 패널",certs:2,has_gs:false,innov:true, rec:4,price:93, age:9,agencies:3,mas:true, rnd:11},
-  mir :{name:"(주)미르테크 [가상]",product:"출입통제·근태관리 SaaS",certs:2,has_gs:true, innov:false,rec:7,price:97, age:12,agencies:4,mas:true, rnd:15},
+const TASKS={
+  inv:{short:"인보이스 입력",name:"세금계산서·인보이스 입력",desc:"공급사 세금계산서를 회계시스템에 수기 입력",freq:480,rule:85,struct:80,exc:10,mins:4,nlp:false,integ:true,judge:false},
+  cs :{short:"고객문의 응대",name:"고객 문의 1차 분류·답변",desc:"문의 메일을 읽고 유형 분류 후 1차 답변 작성",freq:300,rule:45,struct:30,exc:35,mins:6,nlp:true,integ:false,judge:true},
+  rep:{short:"월말 정산",name:"월말 정산 리포트 작성",desc:"여러 시스템 데이터를 모아 정산표·리포트 작성",freq:40,rule:70,struct:65,exc:20,mins:45,nlp:false,integ:true,judge:true},
 };
-const REGS = [
-  {id:"r1",title:"우수조달물품 지정관리규정 [가상요약]",text:"성능인증·GS인증 등 기술·품질 인증을 보유한 중소기업 제품은 우수조달물품 지정을 신청할 수 있다.",tags:"인증 우수조달 GS인증 수의계약"},
-  {id:"r2",title:"다수공급자계약(MAS) 업무처리기준 [가상요약]",text:"동일 품목을 3인 이상이 공급할 수 있을 때 다수공급자계약을 체결하고, 수요기관은 2단계 경쟁으로 최종 공급자를 선정한다.",tags:"MAS 계약유형 2단계경쟁"},
-  {id:"r3",title:"벤처나라 등록·운영규정 [가상요약]",text:"창업·벤처기업의 혁신 제품은 벤처나라에 등록해 공공 수요기관에 직접 노출하고 판매 실적을 쌓을 수 있다.",tags:"벤처나라 혁신제품 조달실적 창업"},
-  {id:"r4",title:"혁신제품 지정제도 [가상요약]",text:"상용화 전이라도 혁신성이 인정된 제품은 혁신제품으로 지정되어 수의계약과 시범구매 대상이 된다.",tags:"혁신제품 수의계약 시범구매 조달실적"},
-  {id:"r5",title:"중소기업자간 경쟁제품 제도 [가상요약]",text:"지정된 경쟁제품은 중소기업만 조달 입찰에 참여할 수 있어 수요기관 납품 진입 장벽이 낮아진다.",tags:"경쟁제품 중소기업 수요기관적합성"},
-  {id:"r6",title:"조달 등록가격 산정 지침 [가상요약]",text:"조달 등록 가격은 시중 거래 실례가와 원가를 근거로 산정하며, 과도한 고가는 계약 심사 단계에서 조정될 수 있다.",tags:"가격경쟁력 원가 등록가격"},
-  {id:"r7",title:"수요기관 구매 수요 분석 지침 [가상요약]",text:"수요기관별 품목 수요는 전년도 계약 실적과 예산 계획으로 추정하며, 타깃 기관군을 좁히면 수주 확률이 높아진다.",tags:"수요기관적합성 수요분석 마케팅"},
+const PRACTICES=[
+  {id:"p1",title:"RPA 적용 가이드 [가상]",text:"정형·규칙적 반복 입력 업무는 RPA로 화면 조작을 자동화하면 효과가 크다.",tags:"RPA 정형 규칙 반복 입력"},
+  {id:"p2",title:"생성형 AI 업무 적용 [가상]",text:"자연어 이해·요약·분류가 필요한 업무는 LLM으로 초안을 만들고 사람이 검수하는 구조가 안정적이다.",tags:"LLM 자연어 판단 생성형 분류"},
+  {id:"p3",title:"OCR 문서 디지털화 [가상]",text:"종이·이미지 입력은 OCR로 텍스트화한 뒤 규칙 처리로 연결한다.",tags:"OCR 비정형 문서 입력 정형성"},
+  {id:"p4",title:"예외처리·Human-in-the-loop [가상]",text:"예외 비율이 높은 업무는 전량 자동화보다 예외만 사람이 처리하는 혼합 구조가 낫다.",tags:"예외 안정성 사람개입 혼합"},
+  {id:"p5",title:"자동화 ROI 산정 [가상]",text:"월 처리 건수 × 건당 소요시간으로 절감 시간을 추정하고, 효과가 큰 업무부터 자동화한다.",tags:"ROI 빈도 소요시간 절감 반복성"},
+  {id:"p6",title:"입력 표준화 가이드 [가상]",text:"자동화 전에 입력 양식을 표준화하면 정형성이 올라가 처리 정확도가 높아진다.",tags:"정형성 표준화 입력 양식"},
+  {id:"p7",title:"노코드 워크플로우 [가상]",text:"시스템 간 단순 트리거–액션 연결은 n8n·Zapier 같은 노코드 도구로 빠르게 구축한다.",tags:"노코드 연동 트리거 워크플로우"},
 ];
-const WEIGHTS={certification:.30,track_record:.20,price:.15,agency_fit:.20,contract:.15};
-const DIM={certification:"인증 보유",track_record:"조달 실적",price:"가격 경쟁력",agency_fit:"수요기관 적합성",contract:"계약유형 적합(MAS)"};
+const WEIGHTS={repetition:.20,rule_clarity:.25,structure:.20,exception:.15,roi:.20};
+const DIM={repetition:"반복성",rule_clarity:"규칙 명확성",structure:"입력 정형성",exception:"예외 안정성",roi:"ROI 잠재(절감시간)"};
 const RECO={
-  certification:"GS인증·성능인증 등 기술인증을 확보해 우수조달물품 지정 요건을 갖추세요.",
-  track_record:"소액 수의계약·시범구매로 초기 납품 실적을 쌓아 신뢰도를 올리세요.",
-  price:"원가 구조를 점검해 조달 등록가 경쟁력을 확보하세요.",
-  agency_fit:"수요가 큰 수요기관군으로 타깃을 좁혀 마케팅하세요.",
-  contract:"다수공급자계약(MAS) 품목 요건을 검토해 2단계 경쟁 진입을 준비하세요.",
+  repetition:"처리 빈도가 낮으면 자동화 ROI가 작습니다. 유사 업무를 묶어 처리량을 키우세요.",
+  rule_clarity:"판단 기준을 문서화·규칙화해 모호함을 줄이면 자동화 범위가 넓어집니다.",
+  structure:"입력 양식을 표준화(템플릿·필수항목)하면 자동 처리 정확도가 올라갑니다.",
+  exception:"예외 케이스를 유형화해 비중을 줄이고, 사람 개입 구간을 최소화하세요.",
+  roi:"건당 소요시간이 큰 업무부터 자동화해 절감 효과를 먼저 증명하세요.",
 };
-
-// ---------- 점수화 ----------
-function scoreDims(c){
-  return {
-    certification: Math.min(100, 20 + (c.has_gs?45:0) + (c.innov?25:0) + 10*c.certs),
-    track_record : Math.min(100, 20 + c.rec*20),
-    price        : Math.max(0, Math.min(100, Math.round((115 - c.price)/30*100))),
-    agency_fit   : Math.min(100, 30 + 20*c.agencies),
-    contract     : c.mas?80:35,
-  };
-}
-const clamp=(v)=>Math.max(0,Math.min(100,Math.round(v)));
-
-// ---------- 진입 경로 추천 (도메인 노하우) ----------
-function recommendPaths(c){
+// ---------- 로직 ----------
+const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
+function scoreDims(t){return{
+  repetition:clamp(t.freq/6),
+  rule_clarity:t.rule,
+  structure:t.struct,
+  exception:100-t.exc,
+  roi:clamp(t.freq*t.mins/30),
+};}
+function recommendApproach(t,d){
+  const rule=d.rule_clarity,str=d.structure,rep=d.repetition,exc=d.exception;
   const p=[
-    {name:"우수조달물품 지정", fit:clamp((c.has_gs?55:12)+(c.rec>=2?25:5)+c.certs*8), why:"기술·품질 인증 기반으로 수의계약이 열리는 정공법. 인증 보유 기업에 유리."},
-    {name:"혁신제품 지정",     fit:clamp((c.innov?60:10)+(c.rnd>10?22:6)+(c.rec<3?8:0)), why:"상용화 전 혁신성으로 시범구매·수의계약. 실적 적은 신기술 기업의 돌파구."},
-    {name:"벤처나라 등록",     fit:clamp((c.age<=7?50:18)+(c.rec<3?25:6)+(c.innov?10:0)), why:"창업·벤처 제품 직접 등록으로 초기 실적을 빠르게 확보하는 경로."},
-    {name:"다수공급자계약(MAS)",fit:clamp((c.mas?55:10)+(c.rec>=3?25:5)+(c.price<100?12:0)), why:"3인 이상 공급 품목의 2단계 경쟁 진입. 실적·가격경쟁력이 받쳐줄 때."},
+    {name:"규칙 기반 RPA",fit:clamp(rule*.4+str*.3+rep*.3-(t.nlp?25:0)-(t.judge?15:0)),why:"정형·규칙적 반복 입력을 화면 자동화로. 자연어·판단이 적을수록 적합."},
+    {name:"OCR + RPA",fit:clamp((100-str)*.4+rule*.3+rep*.3-(t.nlp?10:0)),why:"종이·이미지 등 비정형 입력을 OCR로 디지털화한 뒤 규칙 처리."},
+    {name:"생성형 AI(LLM)",fit:clamp((t.nlp?45:10)+(t.judge?25:5)+(100-str)*.2),why:"자연어 이해·요약·분류·판단이 필요한 업무에. 비정형일수록 강점."},
+    {name:"규칙엔진·스크립트",fit:clamp(rule*.5+str*.3+(t.integ?15:0)-(t.nlp?20:0)),why:"입력·출력이 명확한 계산·변환은 가벼운 스크립트가 가장 안정적."},
+    {name:"노코드 워크플로우",fit:clamp((t.integ?40:10)+(rule>60?25:5)+(exc>70?15:0)-(rep>80?10:0)),why:"시스템 간 단순 트리거–액션 연결은 n8n·Zapier로 빠르게."},
   ];
-  p.sort((a,b)=>b.fit-a.fit);
-  return p;
+  return p.sort((a,b)=>b.fit-a.fit);
 }
-
-// ---------- 간이 RAG (TF-IDF 코사인) ----------
-const tok=(t)=>(t.toLowerCase().match(/[가-힣]{2,}|[a-z0-9]+/g)||[]);
-const DOCS=REGS.map(r=>({...r,toks:tok(r.title+" "+r.text+" "+r.tags)}));
-const DF={}; DOCS.forEach(d=>[...new Set(d.toks)].forEach(w=>DF[w]=(DF[w]||0)+1));
-const IDF=(w)=>Math.log((DOCS.length+1)/((DF[w]||0)+1))+1;
-function vec(toks){const tf={};toks.forEach(w=>tf[w]=(tf[w]||0)+1);const v={};
-  for(const w in tf)v[w]=(tf[w]/toks.length)*IDF(w);
+const tok=t=>(t.toLowerCase().match(/[가-힣]{2,}|[a-z0-9]+/g)||[]);
+const DOCS=PRACTICES.map(r=>({...r,toks:tok(r.title+" "+r.text+" "+r.tags)}));
+const DF={};DOCS.forEach(d=>[...new Set(d.toks)].forEach(w=>DF[w]=(DF[w]||0)+1));
+const IDF=w=>Math.log((DOCS.length+1)/((DF[w]||0)+1))+1;
+function vec(ts){const tf={};ts.forEach(w=>tf[w]=(tf[w]||0)+1);const v={};
+  for(const w in tf)v[w]=(tf[w]/ts.length)*IDF(w);
   const n=Math.hypot(...Object.values(v))||1;for(const w in v)v[w]/=n;return v;}
 const DVEC=DOCS.map(d=>vec(d.toks));
-function search(query,k=2){const q=vec(tok(query));
-  return DOCS.map((d,i)=>{let s=0;for(const w in q)s+=(q[w]||0)*(DVEC[i][w]||0);return{s,d};})
+function search(q,k=2){const qv=vec(tok(q));
+  return DOCS.map((d,i)=>{let s=0;for(const w in qv)s+=(qv[w]||0)*(DVEC[i][w]||0);return{s,d};})
     .sort((a,b)=>b.s-a.s).slice(0,k).filter(x=>x.s>0);}
-
 // ---------- 렌더 ----------
-function grade(t){return t>=80?"우수":t>=60?"양호":t>=40?"보완 필요":"초기 단계";}
-function render(c){
-  const dim=scoreDims(c);
+function gradeInfo(t){
+  if(t>=75)return{t:"자동화 유망",bg:"var(--goodbg)",c:"var(--good)",gc:"var(--good)"};
+  if(t>=55)return{t:"부분 자동화 적합",bg:"var(--infobg)",c:"var(--info)",gc:"var(--ac)"};
+  if(t>=40)return{t:"선행 작업 필요",bg:"var(--warnbg)",c:"var(--warn)",gc:"var(--warn)"};
+  return{t:"자동화 난이도 높음",bg:"var(--badbg)",c:"var(--bad)",gc:"var(--bad)"};
+}
+function render(t){
+  const dim=scoreDims(t);
   const total=Math.round(Object.keys(dim).reduce((s,k)=>s+dim[k]*WEIGHTS[k],0));
   const weak=Object.entries(dim).sort((a,b)=>a[1]-b[1]).slice(0,2);
-  const paths=recommendPaths(c);
-  const best=paths[0];
-  const query=weak.map(([k])=>DIM[k]).join(" ")+" "+best.name+" "+c.product;
-  const cites=search(query,2);
+  const paths=recommendApproach(t,dim);
+  const cites=search(paths[0].name+" "+weak.map(([k])=>DIM[k]).join(" ")+" "+(t.nlp?"자연어":"")+" "+(t.integ?"연동":""),2);
+  const g=gradeInfo(total);
+  const savedH=Math.round(t.freq*t.mins/60);
+  $('prod').innerHTML=`<b>진단 업무</b> &nbsp;${t.name}<br><span style="color:var(--mut)">${t.desc}</span>`;
 
-  document.getElementById('prodLbl').textContent="· "+c.product;
+  const R=52,C=2*Math.PI*R,off=C*(1-total/100);
+  let h=`<div class="rtop">
+    <div class="gauge">
+      <svg width="118" height="118" viewBox="0 0 118 118">
+        <circle cx="59" cy="59" r="${R}" fill="none" stroke="var(--track)" stroke-width="11"/>
+        <circle cx="59" cy="59" r="${R}" fill="none" stroke="${g.gc}" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
+          style="transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)"/>
+      </svg>
+      <div class="vtxt"><b>${total}</b><span>/ 100</span></div>
+    </div>
+    <div class="rmeta">
+      <div class="co">${t.name}</div>
+      <div class="pr">예상 절감: 월 약 ${savedH.toLocaleString()}시간 (빈도 ${t.freq}건 × ${t.mins}분)</div>
+      <div class="grade" style="background:${g.bg};color:${g.c}"><span class="g"></span>자동화 적합도 · ${g.t}</div>
+    </div>
+  </div>`;
 
-  let h=`<div class="score-head"><span class="name">${c.name}</span><span class="prod">${c.product}</span></div>
-  <div class="total">
-    <div class="gauge" style="--v:${total}"><b>${total}</b></div>
-    <div class="lbl">종합 적합도<br><span class="grade">${grade(total)}</span> · 100점 만점</div>
-  </div>
-  <div class="sec"><h3>항목별 점수</h3>`;
-  for(const k in dim){h+=`<div class="dim"><div class="r"><span>${DIM[k]}</span><b>${dim[k]}</b></div>
-    <div class="track"><div class="fill" style="width:${dim[k]}%"></div></div></div>`;}
+  h+=`<div class="sec"><h3><span class="ic">📊</span>적합도 구성 점수</h3>`;
+  for(const k in dim){h+=`<div class="bar" title="${DIM[k]}: ${RECO[k]}">
+    <div class="r"><span class="nm">${DIM[k]}</span><span class="vl">${dim[k]}</span></div>
+    <div class="tk"><div class="fl" style="width:${dim[k]}%"></div></div></div>`;}
   h+=`</div>`;
 
-  h+=`<div class="sec"><h3>🎯 진입 경로 추천</h3>`;
-  paths.forEach((p,i)=>{h+=`<div class="pathcard ${i===0?'best':''}"><div class="ph">
-    <span class="pn">${p.name}</span><span class="pf">${p.fit}</span></div>
-    <div class="pw">${p.why}</div></div>`;});
+  h+=`<div class="sec"><h3><span class="ic">🤖</span>자동화 방식 추천</h3>`;
+  paths.forEach((p,i)=>{h+=`<div class="path ${i===0?'best':''}">
+    <div class="rk">${i+1}</div>
+    <div class="bd"><div class="pn">${p.name}${i===0?'<span class="tag">추천</span>':''}</div><div class="pw">${p.why}</div></div>
+    <div class="mt"><div class="mv">${p.fit}</div><div class="mtk"><div class="mfl" style="width:${p.fit}%"></div></div></div>
+  </div>`;});
   h+=`</div>`;
 
-  h+=`<div class="sec"><h3>⚑ 우선 보완 과제</h3><ul class="reco">`;
-  weak.forEach(([k,v])=>h+=`<li><b>${DIM[k]}</b> (${v}/100) — ${RECO[k]}</li>`);
+  h+=`<div class="sec"><h3><span class="ic">⚑</span>선행 보완 과제</h3><ul class="reco">`;
+  const weakShow=weak.filter(([,v])=>v<70);
+  if(weakShow.length)weakShow.forEach(([k,v])=>h+=`<li><span class="ib">!</span><span><b>${DIM[k]}</b> (${v}/100) — ${RECO[k]}</span></li>`);
+  else h+=`<li><span class="ib" style="background:var(--goodbg);color:var(--good)">✓</span><span>뚜렷한 약점 없이 균형적입니다. 바로 자동화 착수를 검토하세요.</span></li>`;
   h+=`</ul></div>`;
 
-  h+=`<div class="sec"><h3>📎 근거 규정 (RAG 검색)</h3><ul class="cite">`;
-  if(cites.length)cites.forEach(({s,d})=>h+=`<li><span class="rt">유사도 ${s.toFixed(3)}</span><b>${d.title}</b><br>${d.text}</li>`);
-  else h+=`<li>관련 규정을 찾지 못했습니다.</li>`;
+  h+=`<div class="sec"><h3><span class="ic">📎</span>근거 모범사례 <span style="font-weight:600;color:var(--mut);font-size:12px">· RAG 검색</span></h3><ul class="cite">`;
+  if(cites.length)cites.forEach(({s,d})=>h+=`<li><div class="ch"><span class="ct">${d.title}</span><span class="cs">유사도 ${s.toFixed(3)}</span></div><div class="cx">${d.text}</div></li>`);
+  else h+=`<li><div class="cx">관련 사례를 찾지 못했습니다.</div></li>`;
   h+=`</ul></div>`;
 
-  document.getElementById('report').innerHTML=h;
+  $('report').innerHTML=h;
 }
-
-// ---------- 상태·UI ----------
-let cur=JSON.parse(JSON.stringify(COMPANIES.mir));
-const $=(id)=>document.getElementById(id);
-
-const presetWrap=$('presets');
-Object.entries(COMPANIES).forEach(([id,c])=>{
-  const b=document.createElement('button');b.className='preset';b.textContent=c.name.replace(/\(주\)|\s\[가상\]/g,'');
-  b.dataset.id=id;b.onclick=()=>{cur=JSON.parse(JSON.stringify(COMPANIES[id]));syncInputs();mark(id);render(cur);};
-  presetWrap.appendChild(b);
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+let cur=JSON.parse(JSON.stringify(TASKS.inv));
+Object.entries(TASKS).forEach(([id,t])=>{
+  const b=document.createElement('button');b.textContent=t.short;b.dataset.id=id;
+  b.onclick=()=>{cur=JSON.parse(JSON.stringify(TASKS[id]));syncInputs();mark(id);render(cur);};
+  $('presets').appendChild(b);
 });
-function mark(id){document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('on',b.dataset.id===id));}
-
-const TOGS=[['has_gs','GS인증'],['innov','혁신제품'],['certs','기술인증 2종+']];
-const togWrap=$('toggles');
+function mark(id){document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));}
+const TOGS=[['nlp','자연어 처리'],['integ','시스템 연동'],['judge','사람 판단']];
 TOGS.forEach(([k,label])=>{
-  const t=document.createElement('button');t.className='tg';t.textContent=label;t.dataset.k=k;
-  t.onclick=()=>{
-    if(k==='certs'){cur.certs=cur.certs>=2?1:2;}else{cur[k]=!cur[k];}
-    syncInputs();render(cur);
-  };
-  togWrap.appendChild(t);
+  const t=document.createElement('button');t.className='chip';t.textContent=label;t.dataset.k=k;
+  t.onclick=()=>{cur[k]=!cur[k];syncInputs();mark(null);render(cur);};
+  $('chips').appendChild(t);
 });
-
 function syncInputs(){
-  $('rec').value=cur.rec; $('recVal').textContent=cur.rec+"건";
-  $('pri').value=cur.price; $('priVal').textContent=cur.price;
-  $('age').value=cur.age; $('ageVal').textContent=cur.age+"년차";
-  $('ag').value=cur.agencies; $('agVal').textContent=cur.agencies+"개군";
-  document.querySelectorAll('.tg').forEach(t=>{
-    const k=t.dataset.k; t.classList.toggle('on', k==='certs'?cur.certs>=2:cur[k]);
-  });
+  $('freq').value=cur.freq;$('freqV').textContent=cur.freq+"건/월";
+  $('rule').value=cur.rule;$('ruleV').textContent=cur.rule+"%";
+  $('struct').value=cur.struct;$('structV').textContent=cur.struct+"%";
+  $('exc').value=cur.exc;$('excV').textContent=cur.exc+"%";
+  $('mins').value=cur.mins;$('minsV').textContent=cur.mins+"분";
+  document.querySelectorAll('.chip').forEach(t=>t.classList.toggle('on',cur[t.dataset.k]));
 }
-$('rec').oninput=e=>{cur.rec=+e.target.value;$('recVal').textContent=cur.rec+"건";mark(null);render(cur);};
-$('pri').oninput=e=>{cur.price=+e.target.value;$('priVal').textContent=cur.price;mark(null);render(cur);};
-$('age').oninput=e=>{cur.age=+e.target.value;$('ageVal').textContent=cur.age+"년차";mark(null);render(cur);};
-$('ag').oninput =e=>{cur.agencies=+e.target.value;$('agVal').textContent=cur.agencies+"개군";mark(null);render(cur);};
-
-syncInputs();mark('mir');render(cur);
+$('freq').oninput=e=>{cur.freq=+e.target.value;$('freqV').textContent=cur.freq+"건/월";mark(null);render(cur);};
+$('rule').oninput=e=>{cur.rule=+e.target.value;$('ruleV').textContent=cur.rule+"%";mark(null);render(cur);};
+$('struct').oninput=e=>{cur.struct=+e.target.value;$('structV').textContent=cur.struct+"%";mark(null);render(cur);};
+$('exc').oninput=e=>{cur.exc=+e.target.value;$('excV').textContent=cur.exc+"%";mark(null);render(cur);};
+$('mins').oninput=e=>{cur.mins=+e.target.value;$('minsV').textContent=cur.mins+"분";mark(null);render(cur);};
+syncInputs();mark('inv');render(cur);
 </script>
 </body>
 </html>

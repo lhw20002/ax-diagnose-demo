@@ -1,0 +1,23 @@
+[
+  {
+    "id": "inv",
+    "name": "세금계산서·인보이스 입력",
+    "desc": "공급사 세금계산서를 회계시스템에 수기 입력",
+    "freq": 480, "rule": 85, "struct": 80, "exc": 10, "mins": 4,
+    "nlp": false, "integ": true, "judge": false
+  },
+  {
+    "id": "cs",
+    "name": "고객 문의 1차 분류·답변",
+    "desc": "문의 메일을 읽고 유형 분류 후 1차 답변 작성",
+    "freq": 300, "rule": 45, "struct": 30, "exc": 35, "mins": 6,
+    "nlp": true, "integ": false, "judge": true
+  },
+  {
+    "id": "rep",
+    "name": "월말 정산 리포트 작성",
+    "desc": "여러 시스템 데이터를 모아 정산표·리포트 작성",
+    "freq": 40, "rule": 70, "struct": 65, "exc": 20, "mins": 45,
+    "nlp": false, "integ": true, "judge": true
+  }
+]
