@@ -159,6 +159,9 @@
   .refs .rsub b{color:var(--ink);font-weight:700}
   .refgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   @media (max-width:720px){.refgrid{grid-template-columns:1fr}}
+  .refs .glab{grid-column:1/-1;font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 -2px;display:flex;align-items:center;gap:8px}
+  .refs .glab::after{content:"";flex:1;height:1px;background:var(--line)}
+  .ref.mine{grid-column:1/-1}
   .ref{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow-sm);transition:.14s}
   a.ref:hover{border-color:var(--ac);transform:translateY(-1px)}
   .ref .rbadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:3px 9px;text-transform:uppercase}
@@ -254,6 +257,30 @@
     <h2><span>📚</span>업계 레퍼런스 — AI로 ROI를 개선한 실제 사례</h2>
     <p class="rsub">AI 자동화의 효과는 널리 주장되지만 <b>독립적으로 측정·검증된 사례는 드뭅니다.</b> 대부분은 기업 자체보고나 전망치이고, 일부는 나중에 번복됐습니다. 그래서 이 데모는 외부 주장을 인용하는 데 그치지 않고 <b>실제 모델로 직접 측정한 수치</b>로 효과를 증명하는 것을 목표로 합니다.</p>
     <div class="refgrid">
+      <div class="glab">🇰🇷 국내 사례</div>
+      <a class="ref" href="https://www.ftoday.co.kr/news/articleView.html?idxno=366800" target="_blank" rel="noopener">
+        <span class="rbadge self">기업 발표 · 상담 직결</span>
+        <div class="rname">토스뱅크 AI 채팅 상담</div>
+        <div class="rnum">상담시간 5분 → 30초 (−90%)</div>
+        <div class="rtxt">상담원 연결 시 통상 5분 이상 걸리던 상담을 AI 에이전트가 약 30초로 단축, 전 고객 확대. 압류서류 OCR 처리도 건당 1분대로.</div>
+        <div class="rsrc">🏦 토스뱅크 발표 (2025) · 고객문의 분류·응대 영역</div>
+      </a>
+      <a class="ref" href="https://zdnet.co.kr/view/?no=20260213094513" target="_blank" rel="noopener">
+        <span class="rbadge self">기업 발표 · ROI 지표</span>
+        <div class="rname">LG CNS 사내 AX</div>
+        <div class="rnum">보고서 12시간 → 20분</div>
+        <div class="rtxt">품질보증 보고서 작업을 12시간 → 약 20분(수작업 90%↓). 채용 서류검토 시간 <b>38% 단축 + ROI 지표 확보</b>, 개발 생산성 평균 26.1%↑.</div>
+        <div class="rsrc">🏢 LG CNS 고객·사내 사례 (자체 공개)</div>
+      </a>
+      <div class="ref">
+        <span class="rbadge ac">공공 · 거시지표</span>
+        <div class="rname">국내 근로자 평균 (한국은행)</div>
+        <div class="rnum">업무시간 절감률 3.8% → 9.2%</div>
+        <div class="rtxt">생성형 AI 업무 활용률 51.8%→66.5%, 평균 절감률 9.2%로 상승. 단 <b>절감률과 실제 처리량·품질 개선의 상관은 여전히 약함</b>으로 분석.</div>
+        <div class="rsrc">🏛 한국은행 보고서 (국내 전체 평균)</div>
+      </div>
+
+      <div class="glab">🌐 해외 · 학술</div>
       <a class="ref" href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">
         <span class="rbadge ac">학술 · 독립측정</span>
         <div class="rname">고객지원 상담원 생산성</div>
@@ -268,18 +295,12 @@
         <div class="rtxt">OpenAI 어시스턴트가 첫 달 230만 건(전체 2/3) 처리 = 상담원 700명 분량. 단, 2025년 CEO가 "비용만 보고 자동화해 품질이 떨어졌다"며 사람 상담원 일부 복귀.</div>
         <div class="rsrc">📰 Klarna 2024 발표 + 2025 CEO 번복 보도 (감사 수치 아님)</div>
       </div>
-      <a class="ref" href="https://openai.com/index/morgan-stanley/" target="_blank" rel="noopener">
-        <span class="rbadge self">기업 자체보고</span>
-        <div class="rname">Morgan Stanley 어드바이저 지원</div>
-        <div class="rnum">답변 가능 문서 7천 → 10만 건</div>
-        <div class="rtxt">어드바이저 팀 98%+가 사내 어시스턴트 사용. 배포 전 <b>eval(평가) 프레임워크로 전 유즈케이스를 검증</b>한 것이 핵심 방법론.</div>
-        <div class="rsrc">🏦 OpenAI 고객 사례 (자체보고)</div>
-      </a>
+
       <div class="ref mine">
         <span class="rbadge">본 데모 · 실측 예정</span>
         <div class="rname">로컬 LLM 실측 벤치마크</div>
         <div class="rnum" id="benchNum">측정 준비 중 —</div>
-        <div class="rtxt">같은 고객문의를 실제 로컬 모델로 돌려 <b>건당 시간 · 토큰 · 분류 정확도</b>를 측정하고, 수작업 기준(업계 평균 상담 ~3분대)과 비교해 절감 시간·비용을 재현 가능하게 계산합니다.</div>
+        <div class="rtxt">위 사례들은 대부분 <b>기업 자체보고</b>이거나(토스·LG CNS·Klarna) 거시 평균(한국은행)입니다. 이 데모는 같은 고객문의를 <b>실제 로컬 모델로 돌려 건당 시간·토큰·분류 정확도를 측정</b>하고, 수작업 기준과 비교해 절감 시간·비용을 재현 가능하게 계산합니다.</div>
         <div class="rsrc">🧪 benchmark/bench.py — 측정값으로 업데이트 예정</div>
       </div>
     </div>
